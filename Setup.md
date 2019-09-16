@@ -1,12 +1,12 @@
 ## 安装指南
 
-## 基本要求
+### 基本要求
 SAlbum 支持 API Level 19 或以上的平台
 
-## 安装引入
+### 安装引入
 ![New Version](https://jitpack.io/v/SharryChoo/SRouter.svg)
 
-### Step 1
+#### Step 1
 在工程的根 build.gradle 中添加 jitpack 的 maven 仓库
 ```
 allprojects {
@@ -28,10 +28,10 @@ dependencies {
 ```
 请确保工程中的业务 module 和 app 库依赖于你的 base 库
 
-### Step 3
+#### Step 3
 在使用到 SRouter 提供的注解的 module 中的 build.gradle 添加如下依赖
 
-#### Java module
+##### Java module
 ```
 apply plugin: 'com.android.library'
 
@@ -58,7 +58,7 @@ dependencies {
 }
 ```
 
-#### Kotlin module
+##### Kotlin module
 ```
 apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
