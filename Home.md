@@ -1,5 +1,5 @@
 ## SRouter
-SRouter 是一款 Android 端用于渐进式组件化改造的路由框架
+SRouter 是一款对 Android 端**提供渐进式组件化服务**的路由框架
 
 ## 功能介绍
 - 支持解析 URL 直接进行路由跳转
