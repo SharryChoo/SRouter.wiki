@@ -109,3 +109,6 @@ SRouter.addGlobalInterceptor(xxx);
 SRouter.addGlobalInterceptorUri(xxx);
 ```
 全局拦截器可以用来记录路由寻址的数据或者用于进行埋点统计等
+
+#### 优先级
+![拦截器优先级](https://i.loli.net/2019/09/16/196XmZsDeI5TlLH.jpg)
