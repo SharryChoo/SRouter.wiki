@@ -39,13 +39,15 @@ public class PermissionInterceptor implements IInterceptor {
 - **priority: 拦截器的优先级**
   - range in [0, 10] 逐级递增, 路由跳转时会根据优先级进行排序
 
-### 二) 拦截器的添加
+### 二) 拦截器的使用
 SRouter 的拦截器根据使用场景, 可以分为如下几种类型
 - 局部拦截器
   - 路由拦截器
   - 页面拦截器
   - 模板方法拦截器
 - 全区拦截器
+
+接下来对其使用方式进行逐一介绍
 
 #### 1. 局部拦截器
 ##### 1) 路由拦截器
