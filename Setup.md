@@ -16,7 +16,7 @@ allprojects {
     }
 }
 ```
-### Step 2
+#### Step 2
 在工程的 base 库中的 build.gradle 添加如下依赖
 ```
 dependencies {
