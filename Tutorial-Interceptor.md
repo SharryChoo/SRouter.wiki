@@ -22,10 +22,10 @@ public class PermissionInterceptor implements IInterceptor {
 ```
 - Chain: 描述分发的责任链
 - Chain.chainContext(): 获取责任链的上下文
+  - 通过上下文对象可以获取上游的所有数据
+- chain.dispatch(): 若需要继续往下分发, 需要主动调用该方法
 
-这是最基本的拦截器定义, 你只能够通过 new 对象添加
-
-除此之外还可以通过注解 @RouteInterceptor 标注一个拦截器, 如下所示
+拦截器实现完成之后, 还可以选择**使用 @RouteInterceptor 标注, 拓展拦截器优先级排序的功能支持**, 如下所示
 ```
 @RouteInterceptor(
         value = ModuleConstants.Personal.PERMISSION_INTERCEPTOR,
@@ -45,6 +45,7 @@ SRouter 提供了 **动态** 和 **静态** 两种方式进行拦截器的添加
 #### 1. 动态添加
 动态添加是指在路由寻址时动态添加的拦截器的方式
 - 支持添加拦截器对象
+  - 直接添加拦截器对象, 不支持优先级排序
 - 支持通过拦截器 URI 添加拦截器
   - **通过 URI 添加的拦截器, 可以享受优先级排序**
 ```
