@@ -12,7 +12,7 @@ SRouter 支持 API Level 19 或以上的平台
 allprojects {
     repositories {
     	...
-	    maven { url 'https://jitpack.io' }
+	maven { url 'https://jitpack.io' }
     }
 }
 ```
@@ -49,7 +49,6 @@ android {
         }
     }
 }
-
 
 dependencies {
     ......
