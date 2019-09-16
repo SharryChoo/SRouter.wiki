@@ -1,4 +1,9 @@
 ## 安装指南
+
+## 基本要求
+SAlbum 支持 API Level 19 或以上的平台
+
+## 安装引入
 ![New Version](https://jitpack.io/v/SharryChoo/SRouter.svg)
 
 ### Step 1
