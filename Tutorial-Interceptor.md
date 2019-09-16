@@ -42,22 +42,7 @@ public class PermissionInterceptor implements IInterceptor {
 ### 拦截器的添加
 SRouter 提供了 **动态** 和 **静态** 两种方式进行拦截器的添加
 
-#### 1. 动态添加
-动态添加是指在路由寻址时动态添加的拦截器的方式
-- 支持添加拦截器对象
-  - 直接添加拦截器对象, 不支持优先级排序
-- 支持通过拦截器 URI 添加拦截器
-  - **通过 URI 添加的拦截器, 可以享受优先级排序**
-```
-SRouter.request(xxx, xxx)
-        // 动态添加拦截器对象
-        .addInterceptor(new PermissionInterceptor())
-        // 动态添加拦截器的 URI
-        .addInterceptorURI(ModuleConstants.Personal.PERMISSION_INTERCEPTOR)
-        ......
-```
-
-#### 2. 静态添加
+#### 1. 静态添加
 静态拦截器集成到了 @Route 注解中, 凡是可使用 @Route 的地方均提供静态拦截器的支持
 ```
 @Route(
@@ -86,4 +71,19 @@ public interface RouteApi {
             @Flags int flags
     );
 }
+```
+
+#### 2. 动态添加
+动态添加是指在路由寻址时动态添加的拦截器的方式
+- 支持添加拦截器对象
+  - 直接添加拦截器对象, 不支持优先级排序
+- 支持通过拦截器 URI 添加拦截器
+  - **通过 URI 添加的拦截器, 可以享受优先级排序**
+```
+SRouter.request(xxx, xxx)
+        // 动态添加拦截器对象
+        .addInterceptor(new PermissionInterceptor())
+        // 动态添加拦截器的 URI
+        .addInterceptorURI(ModuleConstants.Personal.PERMISSION_INTERCEPTOR)
+        ......
 ```
