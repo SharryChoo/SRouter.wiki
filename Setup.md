@@ -7,7 +7,7 @@ SRouter 支持 API Level 19 或以上的平台
 ![New Version](https://jitpack.io/v/SharryChoo/SRouter.svg)
 
 #### Step 1
-在工程的根 build.gradle 中添加 jitpack 的 maven 仓库
+在工程的根目录的 build.gradle 中添加 jitpack 的 maven 仓库
 ```
 allprojects {
     repositories {
