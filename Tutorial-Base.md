@@ -1,5 +1,4 @@
 ## 基础使用
-## 三. 功能使用
 ### 一) 初始化
 SRouter 的初始化操作通过 **SRouter.init()** 方法执行, 推荐在 BaseApplication 的 onCreate 中进行
 ```
