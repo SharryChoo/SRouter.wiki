@@ -1,7 +1,7 @@
 ## 拦截器使用
 SRouter 的所有拦截器均在主线程执行, 提供了**静态**和**动态**两种添加方式
 
-### 拦截器的定义
+### 一) 拦截器的定义
 拦截器的定义需要实现 IInterceptor 接口
 ```
 public class PermissionInterceptor implements IInterceptor {
@@ -39,7 +39,7 @@ public class PermissionInterceptor implements IInterceptor {
 - **priority: 拦截器的优先级**
   - range in [0, 10] 逐级递增, 路由跳转时会根据优先级进行排序
 
-### 拦截器的添加
+### 二) 拦截器的添加
 #### 1. 静态添加
 静态拦截器集成到了 @Route 注解中, 凡是可使用 @Route 的地方均提供静态拦截器的支持
 ```
