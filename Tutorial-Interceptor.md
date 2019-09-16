@@ -40,8 +40,6 @@ public class PermissionInterceptor implements IInterceptor {
   - range in [0, 10] 逐级递增, 路由跳转时会根据优先级进行排序
 
 ### 拦截器的添加
-SRouter 提供了 **动态** 和 **静态** 两种方式进行拦截器的添加
-
 #### 1. 静态添加
 静态拦截器集成到了 @Route 注解中, 凡是可使用 @Route 的地方均提供静态拦截器的支持
 ```
