@@ -39,20 +39,19 @@ public class PermissionInterceptor implements IInterceptor {
 - **priority: 拦截器的优先级**
   - range in [0, 10] 逐级递增, 路由跳转时会根据优先级进行排序
 
-通过 @RouteInterceptor 标识的拦截器**可通过拦截器的唯一标识进行添加**
-
 ### 拦截器的添加
 SRouter 提供了 **动态** 和 **静态** 两种方式进行拦截器的添加
 
 #### 1. 动态添加
-动态拦截器是指, 在路由寻址时动态添加的拦截器
+动态添加是指在路由寻址时动态添加的拦截器的方式
 - 支持添加拦截器对象
 - 支持通过拦截器 URI 添加拦截器
+  - **通过 URI 添加的拦截器, 可以享受优先级排序**
 ```
 SRouter.request(xxx, xxx)
-        // 直接添加拦截器对象
+        // 动态添加拦截器对象
         .addInterceptor(new PermissionInterceptor())
-        // 添加拦截器的 URI
+        // 动态添加拦截器的 URI
         .addInterceptorURI(ModuleConstants.Personal.PERMISSION_INTERCEPTOR)
         ......
 ```
@@ -76,7 +75,7 @@ public interface RouteApi {
     @RouteMethod(
             authority = ModuleConstants.Personal.NAME,
             path = ModuleConstants.Personal.PERSONAL_ACTIVITY,
-	        // 添加寻址时的拦截器
+	    // 在方法注解中添加静态拦截器
             interceptorURIs = ModuleConstants.Personal.PERMISSION_INTERCEPTOR
     )
     ICall personalCenter(
