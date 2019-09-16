@@ -1,5 +1,5 @@
 ## 拦截器使用
-注: SRouter 的所有拦截器均在主线程执行
+SRouter 的所有拦截器均在主线程执行
 
 ### 拦截器的定义
 拦截器的定义需要实现 IInterceptor 接口
@@ -41,7 +41,7 @@ public class PermissionInterceptor implements IInterceptor {
 
 通过 @RouteInterceptor 标识的拦截器**可通过拦截器的唯一标识进行添加**
 
-### 拦截器的使用
+### 拦截器的添加
 SRouter 提供了 **动态** 和 **静态** 两种方式进行拦截器的添加
 
 #### 1. 动态拦截器
