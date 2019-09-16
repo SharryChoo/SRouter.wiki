@@ -40,20 +40,47 @@ public class PermissionInterceptor implements IInterceptor {
   - range in [0, 10] 逐级递增, 路由跳转时会根据优先级进行排序
 
 ### 二) 拦截器的添加
-#### 1. 静态添加
-静态拦截器集成到了 @Route 注解中, 凡是可使用 @Route 的地方均提供静态拦截器的支持
+SRouter 的拦截器根据使用场景, 可以分为如下几种类型
+- 局部拦截器
+  - 路由拦截器
+  - 页面拦截器
+  - 模板方法拦截器
+- 全区拦截器
+
+#### 1. 局部拦截器
+##### 1) 路由拦截器
+路由拦截器是指在构建寻址请求时添加的拦截器
+- 支持通过拦截器 URI 添加拦截器
+  - **通过 URI 添加的拦截器, 可以享受优先级排序**
+- 支持直接添加拦截器对象
+  - 这种方式当做最高优先级处理
+
+```
+SRouter.request(xxx, xxx)
+        // 添加拦截器的 URI
+        .addInterceptorURI(ModuleConstants.Personal.PERMISSION_INTERCEPTOR)
+        // 添加拦截器对象
+        .addInterceptor(new PermissionInterceptor())
+        ......
+```
+
+##### 2) 页面拦截器
+页面拦截器集成在了 @Route 注解中, 只支持通过拦截器的 URI 进行添加
+- 支持添加多个页面拦截器
 ```
 @Route(
         authority = ModuleConstants.Personal.NAME,
         path = ModuleConstants.Personal.PERSONAL_ACTIVITY,
         // 指定跳转到该页面, 要经过的拦截器
-        interceptorURIs = [ModuleConstants.App.PERMISSION_INTERCEPTOR],
+        interceptorURIs = [ModuleConstants.login.LOGIN_INTERCEPTOR],
         desc = "个人中心页面"
 )
 class PersonalActivity : AppCompatActivity() {
 }
 ```
-静态拦截器集成到了 @RouteMethod 注解中, 凡是可使用 @RouteMethod 的地方均提供静态拦截器的支持
+##### 3) 模板方法拦截器
+模板方法拦截器集成到了 @RouteMethod 注解中, 只支持通过拦截器的 URI 进行添加
+- 支持添加多个页面拦截器
 ```
 public interface RouteApi {
     @RouteMethod(
@@ -71,17 +98,12 @@ public interface RouteApi {
 }
 ```
 
-#### 2. 动态添加
-动态添加是指在路由寻址时动态添加的拦截器的方式
-- 支持添加拦截器对象
-  - 直接添加拦截器对象, 不支持优先级排序
-- 支持通过拦截器 URI 添加拦截器
-  - **通过 URI 添加的拦截器, 可以享受优先级排序**
+#### 2. 全局拦截器
+全局拦截器即添加之后作用于全局的拦截器, 使用方式如下
 ```
-SRouter.request(xxx, xxx)
-        // 动态添加拦截器对象
-        .addInterceptor(new PermissionInterceptor())
-        // 动态添加拦截器的 URI
-        .addInterceptorURI(ModuleConstants.Personal.PERMISSION_INTERCEPTOR)
-        ......
+// 添加全局拦截器对象
+SRouter.addGlobalInterceptor(xxx);
+// 添加全局拦截器 URI
+SRouter.addGlobalInterceptorUri(xxx);
 ```
+全局拦截器可以用来记录路由寻址的数据或者用于进行埋点统计等
